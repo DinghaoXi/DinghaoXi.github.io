@@ -35,6 +35,11 @@ description: Research and teaching projects led by Dinghao Xi.
 <section class="projects-section" aria-labelledby="teaching-projects">
   <h2 id="teaching-projects">Teaching Reform and Course Development Projects</h2>
   <div class="project-list">
+    <article class="project-entry" id="ai-enhanced-course">
+      <h3>AI-Enhanced Development of the Undergraduate Course “Applications of Large Language Models in Economics and Management”</h3>
+      <p class="project-program">AI-Enhanced Course Development Project at Shanghai University of Finance and Economics</p>
+      <p class="project-meta"><span>Awarded in 2026</span></p>
+    </article>
     <article class="project-entry">
       <h3>Development of the Undergraduate Course “Applications of Large Language Models in Economics and Management”</h3>
       <p class="project-program">2025 Integrated Practice Course Development Project at Shanghai University of Finance and Economics (Internal Project)</p>

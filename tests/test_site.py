@@ -416,6 +416,7 @@ class SiteContractTest(unittest.TestCase):
                 "forbidden_amount": r"RMB\s*[\d,]+",
                 "periods": {
                     "2027–2029": 1,
+                    "Awarded in 2026": 1,
                     "2026–2027": 2,
                     "2024–2026": 1,
                     "2025–2026": 1,
@@ -430,6 +431,7 @@ class SiteContractTest(unittest.TestCase):
                 "forbidden_amount": r"\d+\s*万元",
                 "periods": {
                     "2027—2029年": 1,
+                    "2026年立项": 1,
                     "2026—2027年": 2,
                     "2024—2026年": 1,
                     "2025—2026年": 1,
@@ -448,7 +450,7 @@ class SiteContractTest(unittest.TestCase):
             for artifact, text in (("source", source), ("rendered", rendered)):
                 with self.subTest(language=language, artifact=artifact):
                     self.assertEqual(text.count(contract["intro"]), 1)
-                    self.assertEqual(text.count('class="project-entry"'), 6)
+                    self.assertEqual(text.count('class="project-entry"'), 7)
                     self.assertNotRegex(text, r"(?m)^\d+\.\s")
                     self.assertNotIn(contract["forbidden_role"], text)
                     self.assertNotRegex(text, contract["forbidden_amount"])
@@ -764,12 +766,14 @@ class SiteContractTest(unittest.TestCase):
                 for marker in forbidden_attribution:
                     self.assertNotIn(marker, footer_container_text)
 
-    def test_about_pages_show_latest_localized_nsfc_news(self):
+    def test_about_pages_show_latest_localized_awards(self):
         contracts = (
             {
                 "source": "index.md",
                 "rendered": "index.html",
                 "heading": "## News and Updates",
+                "course_source": "- **2026**: My undergraduate course “Applications of Large Language Models in Economics and Management” was selected for [SUFE’s AI-Enhanced Course Development Project](/projects/#ai-enhanced-course).",
+                "course_rendered": "2026: My undergraduate course “Applications of Large Language Models in Economics and Management” was selected for SUFE’s AI-Enhanced Course Development Project.",
                 "new_source": "- **August 2026**: Received a grant under the Young Scientists Fund of the National Natural Science Foundation of China (NSFC).",
                 "old_source": "- **July 2024**: Joined SUFE as an Assistant Professor.",
                 "new_rendered": "August 2026: Received a grant under the Young Scientists Fund of the National Natural Science Foundation of China (NSFC).",
@@ -784,6 +788,8 @@ class SiteContractTest(unittest.TestCase):
                 "source": "zh/index.md",
                 "rendered": "zh/index.html",
                 "heading": "## 新闻与动态",
+                "course_source": "- **2026 年：** 我负责的本科生课程《经济管理中的大模型应用》获批[上海财经大学AI赋能课程建设项目](/zh/projects/#ai-enhanced-course)。",
+                "course_rendered": "2026 年： 我负责的本科生课程《经济管理中的大模型应用》获批上海财经大学AI赋能课程建设项目。",
                 "new_source": "- **2026 年 8 月：** 获批国家自然科学基金青年科学基金项目。",
                 "old_source": "- **2024 年 7 月：** 入职上海财经大学，担任助理教授。",
                 "new_rendered": "2026 年 8 月： 获批国家自然科学基金青年科学基金项目。",
@@ -806,8 +812,9 @@ class SiteContractTest(unittest.TestCase):
                 self.assertEqual(source.count(contract["heading"]), 1)
                 self.assertEqual(source.count(contract["new_source"]), 1)
                 self.assertEqual(source.count(contract["old_source"]), 1)
-                source_order = "%s\n%s\n%s" % (
+                source_order = "%s\n%s\n%s\n%s" % (
                     contract["heading"],
+                    contract["course_source"],
                     contract["new_source"],
                     contract["old_source"],
                 )
@@ -819,6 +826,7 @@ class SiteContractTest(unittest.TestCase):
                 _, parsed = self.rendered_page(contract["rendered"])
                 rendered_order = (
                     ("h2", contract["heading"].removeprefix("## ")),
+                    ("li", contract["course_rendered"]),
                     ("li", contract["new_rendered"]),
                     ("li", contract["old_rendered"]),
                 )

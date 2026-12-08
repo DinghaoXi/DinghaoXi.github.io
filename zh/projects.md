@@ -35,6 +35,11 @@ description: 奚鼎昊主持的科研与教学建设项目。
 <section class="projects-section" aria-labelledby="teaching-projects">
   <h2 id="teaching-projects">教学改革与课程建设项目</h2>
   <div class="project-list">
+    <article class="project-entry" id="ai-enhanced-course">
+      <h3>本科生课程《经济管理中的大模型应用》</h3>
+      <p class="project-program">上海财经大学AI赋能课程建设项目</p>
+      <p class="project-meta"><span>2026年立项</span></p>
+    </article>
     <article class="project-entry">
       <h3>建设本科生课程《经济管理中的大模型应用》</h3>
       <p class="project-program">上海财经大学2025年度“融合实践课程”建设项目（校内项目）</p>
